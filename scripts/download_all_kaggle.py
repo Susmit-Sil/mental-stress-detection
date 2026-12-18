@@ -2,7 +2,9 @@ import subprocess
 import csv
 import os
 
-os.environ['KAGGLE_API_TOKEN'] = "KGAT_740122ecfc2faeeaf42dc26602f30f11"
+KAGGLE_API_TOKEN = os.environ.get("KAGGLE_API_TOKEN")
+if not KAGGLE_API_TOKEN or not KAGGLE_API_TOKEN.strip():
+    raise RuntimeError("KAGGLE_API_TOKEN environment variable is required but not set.")
 KAGGLE_CMD = r"venv\Scripts\kaggle.exe"
 
 queries = [
