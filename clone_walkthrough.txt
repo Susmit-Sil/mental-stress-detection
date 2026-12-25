@@ -59,4 +59,15 @@ RECOVERY PROCEDURE FOR A NEW PC
        main()
    ```
 
-4. Once the recovery script completes, you will have all original folders restored exactly as they were.
+4. Once the recovery script completes, verify that `data/auto_balanced_dataset.csv` and `models/emotion_model_auto/` are present.
+
+5. Launch the app:
+   - Recommended (Windows): Double-click `run.bat` (or run `.\run.bat` in terminal). Because `data/auto_balanced_dataset.csv` and `models/emotion_model_auto/` were restored in Step 3, `run.bat` will skip dataset prep and retraining and launch Streamlit directly.
+   - Manual launch:
+     streamlit run chatbot_mega.py
+
+NOTES ON `E:\AI models` (HF_HOME / TORCH_HOME CACHE)
+----------------------------------------------------
+- `E:\AI models` only caches public upstream base models/datasets used during training (`roberta-base`, `dair-ai/emotion`, `go_emotions`, `mobilenet_v3_small`), plus your Hugging Face CLI login (`token` and `stored_tokens`).
+- Deleting the cache subfolders (`hub`, `datasets`, `torch`, `xet`, `.cache`) will NOT break the app as long as `models.zip` and `data.zip` are restored from Hugging Face. If you ever choose to retrain (`scripts/prepare_auto_dataset.py` or `scripts/train_auto_model.py`), those caches will auto-re-download as needed.
+- Keep `E:\AI models\token` and `stored_tokens` if you want to stay logged into `huggingface-cli`, or set `$env:HF_TOKEN` / run `huggingface-cli login` when recovering.
